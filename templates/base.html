@@ -70,11 +70,6 @@
       {% if user.is_authenticated %}
           <span class="top-link">{{ user.username }}</span>
       {% else %}
-          <a class="top-link d-none d-sm-inline-block"
-             href="{% url 'login' %}">Đăng nhập</a>
-
-          <a class="btn btn-brand btn-sm px-3 d-none d-sm-inline-block"
-             href="{% url 'owner_register' %}">Đăng ký</a>
       {% endif %}
     </div>
   </div>
