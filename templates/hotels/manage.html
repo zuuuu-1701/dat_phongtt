@@ -1,10 +1,22 @@
 
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Quản lý cơ sở - {{ hotel.name }}{% endblock %}
 
+{% block extra_head %}
+<style>
+.hotel-manage-scene{position:relative;isolation:isolate;min-height:calc(100vh - 150px);padding:28px 0 44px;overflow:hidden}
+.hotel-manage-scene:before{content:"";position:absolute;z-index:-2;inset:0;background:url("{% static 'images/stayeasy-hotel-lobby.jpg' %}") center 48%/cover no-repeat;filter:blur(.4px);opacity:.42;transform:scale(1.025)}
+.hotel-manage-scene:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(120deg,rgba(242,248,253,.50),rgba(230,242,252,.48))}
+.hotel-manage-scene .card{background:rgba(255,255,255,.97)!important;backdrop-filter:blur(3px)}
+.hotel-manage-scene .container{position:relative}
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="container py-4">
+<section class="hotel-manage-scene">
+<div class="container py-2">
 
     <!-- HEADER -->
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
@@ -48,6 +60,19 @@
                     <span class="badge bg-secondary">Đang đóng đặt phòng</span>
                 {% endif %}
             </div>
+
+            {% if not hotel.bank_account_number %}
+                <div class="alert alert-danger d-flex align-items-start gap-2 mt-3 mb-0" role="alert">
+                    <span aria-hidden="true">⚠</span>
+                    <div>
+                        <strong>Cơ sở chưa cài đặt tài khoản ngân hàng.</strong>
+                        <div class="small">Vui lòng bổ sung thông tin ngân hàng để khách có thể thanh toán chuyển khoản.</div>
+                        {% if can_manage_staff %}
+                            <a href="{% url 'hotel_bank_settings' hotel.id %}" class="alert-link">Cài đặt tài khoản ngân hàng</a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
 
             <div class="d-flex flex-wrap gap-2 mt-3">
                 <form method="post" action="{% url 'hotel_toggle_booking' hotel.id %}">
@@ -225,10 +250,6 @@
                         </p>
                     </div>
 
-                    <a href="{% url 'membership_create' hotel.id %}"
-                       class="btn btn-primary">
-                        + Thêm nhân viên
-                    </a>
                 </div>
 
                 <div class="table-responsive">
@@ -281,4 +302,5 @@
     {% endif %}
 
 </div>
+</section>
 {% endblock %}
