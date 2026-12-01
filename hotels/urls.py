@@ -87,6 +87,11 @@ urlpatterns = [
         views.membership_toggle,
         name="membership_toggle",
     ),
+    path(
+        "dashboard/hotels/<int:hotel_id>/members/<int:membership_id>/role/",
+        views.membership_role_update,
+        name="membership_role_update",
+    ),
     # Thanh toán 
     path(
         "dashboard/hotels/<int:hotel_id>/bank-settings/",

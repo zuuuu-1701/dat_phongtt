@@ -278,6 +278,34 @@ def hotel_bank_settings(request, hotel_id):
             "form": form,
         },
     )
+@login_required
+@require_POST
+def membership_role_update(request, hotel_id, membership_id):
+    hotel = _get_owner_hotel(request, hotel_id)
+
+    membership = get_object_or_404(
+        HotelMembership,
+        id=membership_id,
+        hotel=hotel,
+    )
+
+    new_role = request.POST.get("role")
+
+    valid_roles = dict(HotelMembership.ROLE_CHOICES)
+
+    if new_role not in valid_roles:
+        messages.error(request, "Vai trò không hợp lệ.")
+        return redirect("hotel_manage", hotel_id=hotel.id)
+
+    membership.role = new_role
+    membership.save(update_fields=["role"])
+
+    messages.success(
+        request,
+        f"Đã cập nhật vai trò của {membership.user.username}.",
+    )
+
+    return redirect("hotel_manage", hotel_id=hotel.id)
 
 @login_required
 @require_POST

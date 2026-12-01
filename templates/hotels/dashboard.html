@@ -1,15 +1,54 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}Cơ sở lưu trú của tôi – StayEasy{% endblock %}
+
 {% block extra_head %}
 <style>
-.management-scene{position:relative;isolation:isolate;min-height:calc(100vh - 150px);overflow:hidden}
-.management-scene:before{content:"";position:absolute;z-index:-2;inset:0;background:url("{% static 'images/stayeasy-hotel-lobby.jpg' %}") center 42%/cover no-repeat;filter:blur(.4px);opacity:.42;transform:scale(1.025)}
-.management-scene:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(135deg,rgba(242,248,253,.50),rgba(231,243,253,.48))}
-.management-scene .card{background:rgba(255,255,255,.96)!important;backdrop-filter:blur(3px)}
-.management-orb{position:absolute;z-index:-1;width:250px;height:250px;border-radius:50%;filter:blur(3px);opacity:.22;pointer-events:none}
-.management-orb.orb-one{top:45px;left:-100px;background:radial-gradient(circle,#7cc8f4,transparent 70%)}
-.management-orb.orb-two{right:-90px;bottom:35px;background:radial-gradient(circle,#8bb8ee,transparent 70%)}
+.management-scene {
+    position: relative;
+    isolation: isolate;
+    min-height: calc(100vh - 150px);
+    overflow: hidden;
+}
+
+/* Ảnh nền rõ nét */
+.management-scene:before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    background: url("{% static 'images/stayeasy-hotel-lobby.jpg' %}") center 42% / cover no-repeat;
+    filter: none;
+    opacity: 1;
+    transform: scale(1.025);
+}
+
+/* Giảm tối đa lớp phủ trắng */
+.management-scene:after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Giữ thẻ nội dung rõ ràng */
+.management-scene .card {
+    background: rgba(255, 255, 255, 0.97) !important;
+    backdrop-filter: none;
+}
+
+/* Làm dòng xin chào đậm và dễ đọc */
+.management-scene .text-center > p {
+    color: #234968 !important;
+    opacity: 1;
+    font-weight: 500;
+}
+.dashboard-greeting {
+    color: #123b60 !important;
+    opacity: 1 !important;
+    font-weight: 500;
+}
 </style>
 {% endblock %}
 {% block content %}
@@ -19,7 +58,7 @@
     <div class="text-center mb-5">
       <span class="badge rounded-pill px-3 py-2 mb-3" style="background:#e2f2ff;color:#0875c7">KHÔNG GIAN QUẢN LÝ</span>
       <h1 class="fw-bold mb-2" style="color:#123b60">Cơ sở lưu trú của tôi</h1>
-      <p class="text-secondary mb-0">Xin chào {{ request.user.username }} · Quản lý thông tin và hoạt động đặt phòng</p>
+      <p class="mb-0 dashboard-greeting"> Xin chào {{ request.user.username }} · Quản lý thông tin và hoạt động đặt phòng </p>
       <div class="d-flex justify-content-center flex-wrap gap-2 mt-4">
         {% if can_create_hotel %}<a href="{% url 'hotel_create' %}" class="btn btn-brand px-4 py-2">＋ Thêm cơ sở mới</a>{% endif %}
         {% if request.user.is_superuser %}<a href="{% url 'system_owner_list' %}" class="btn btn-outline-primary px-4 py-2">Duyệt tài khoản chủ cơ sở</a>{% endif %}
