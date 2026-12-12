@@ -309,6 +309,19 @@
                                                         Sửa
                                                     </a>
 
+                                                    {% if room.status == "CLEANING" %}
+                                                        <form method="post"
+                                                              action="{% url 'room_finish_cleaning' hotel.id room.id %}"
+                                                              class="d-inline">
+                                                            {% csrf_token %}
+                                                            <button type="submit"
+                                                                    class="btn btn-sm btn-success"
+                                                                    onclick="return confirm('Xác nhận phòng {{ room.room_code }} đã được dọn xong?')">
+                                                                ✓ Hoàn tất dọn
+                                                            </button>
+                                                        </form>
+                                                    {% endif %}
+
                                                     <form method="post"
                                                           action="{% url 'room_toggle' hotel.id room.id %}"
                                                           class="d-inline">

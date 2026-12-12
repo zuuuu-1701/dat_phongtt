@@ -83,8 +83,18 @@
   {% if user.is_authenticated %}
     <div class="side-divider"></div>
     <div class="side-label">QUẢN LÝ TÀI KHOẢN</div>
-    <a class="side-item" href="{% url 'dashboard' %}"><span class="side-icon">▦</span>Dashboard / Cơ sở</a>
-    <a class="side-item" href="{% url 'manage_bookings' %}"><span class="side-icon">▤</span>Quản lý đơn đặt phòng</a>
+    <a class="side-item" href="{% url 'dashboard' %}">
+      <span class="side-icon">▦</span>Dashboard / Cơ sở
+    </a>
+
+      <a class="side-item" href="{% url 'manage_bookings' %}">
+        <span class="side-icon">▤</span>Quản lý đơn đặt phòng
+      </a>
+
+      <a class="side-item" href="{% url 'user_guide' %}">
+        <span class="side-icon">📖</span>Hướng dẫn sử dụng
+      </a>
+
     {% if user.owner_account.status == "ACTIVE" %}
       <a class="side-item" href="{% url 'owner_referral_list' %}"><span class="side-icon">♙</span>Duyệt nhân viên</a>
     {% endif %}
