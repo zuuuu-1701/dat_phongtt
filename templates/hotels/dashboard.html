@@ -59,10 +59,26 @@
       <span class="badge rounded-pill px-3 py-2 mb-3" style="background:#e2f2ff;color:#0875c7">KHÔNG GIAN QUẢN LÝ</span>
       <h1 class="fw-bold mb-2" style="color:#123b60">Cơ sở lưu trú của tôi</h1>
       <p class="mb-0 dashboard-greeting"> Xin chào {{ request.user.username }} · Quản lý thông tin và hoạt động đặt phòng </p>
-      <div class="d-flex justify-content-center flex-wrap gap-2 mt-4">
-        {% if can_create_hotel %}<a href="{% url 'hotel_create' %}" class="btn btn-brand px-4 py-2">＋ Thêm cơ sở mới</a>{% endif %}
-        {% if request.user.is_superuser %}<a href="{% url 'system_owner_list' %}" class="btn btn-outline-primary px-4 py-2">Duyệt tài khoản chủ cơ sở</a>{% endif %}
-      </div>
+      <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
+
+        {% if can_create_hotel %}
+          <a href="{% url 'hotel_create' %}"
+            class="btn btn-brand px-4 py-2">
+            ＋ Thêm cơ sở mới
+          </a>
+        {% endif %}
+
+        {% if request.user.is_superuser %}
+          <a href="{% url 'system_owner_list' %}"
+            class="btn btn-warning fw-bold px-4 py-3 shadow"
+            style="border: 2px solid #f0ad00; font-size: 1.05rem;">
+            <span class="me-2">✓</span>
+            Duyệt tài khoản chủ cơ sở
+            <span class="ms-2">→</span>
+          </a>
+      {% endif %}
+
+    </div>
     </div>
     <div class="row g-4 justify-content-center">
       {% for hotel in hotels %}

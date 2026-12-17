@@ -117,7 +117,7 @@ def dashboard(request):
         {
             "hotels": hotels,
             "can_create_hotel": (
-                is_approved_owner or request.user.is_superuser
+                is_approved_owner and not request.user.is_superuser
             ),
         },
     )
@@ -135,7 +135,7 @@ def hotel_create(request):
         status=OwnerAccount.ACTIVE,
     ).exists()
 
-    if not is_approved_owner and not request.user.is_superuser:
+    if not is_approved_owner or request.user.is_superuser:
         messages.error(
             request,
             "Tài khoản chủ cơ sở phải được Admin phê duyệt trước.",
